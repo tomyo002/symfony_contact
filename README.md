@@ -18,7 +18,7 @@ Lancez le serveur Web local avec cette commande :
 composer start
 ```
 ### Accès au serveur Web
-Naviguez alors à partir de cette adresse : <http://127.0.0.1:8000>
+Naviguez alors à partir de cette adresse : <http://localhost:8000>
 
 ## Style de codage
 
