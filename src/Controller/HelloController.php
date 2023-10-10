@@ -15,9 +15,9 @@ class HelloController extends AbstractController
             'controller_name' => 'HelloController',
         ]);
     }
-    #[Route('/hello/world')]
-    public function world(): Response
+    #[Route('/hello/{name}')]
+    public function world($name): Response
     {
-        return new Response('Hello world!');
+        return new Response($name);
     }
 }
