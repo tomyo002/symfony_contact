@@ -15,9 +15,10 @@ class HelloController extends AbstractController
             'controller_name' => 'HelloController',
         ]);
     }
+
     #[Route('/hello/{name}')]
     public function world($name): Response
     {
-        return new Response($name);
+        return $this->render('hello/world.html.twig');
     }
 }
