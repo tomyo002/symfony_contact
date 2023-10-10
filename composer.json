@@ -78,7 +78,24 @@
         ],
         "post-update-cmd": [
             "@auto-scripts"
-        ]
+        ],
+        "start": [
+            "Composer\\Config::disableProcessTimeout",
+            "symfony serve"
+        ],
+        "fix:cs": [
+            "php-cs-fixer fix"
+        ],
+        "test:cs" : [
+            "php-cs-fixer fix --dry-run"
+        ],
+        "test" : [
+            "@test:cs"
+        ],
+        "scripts-descriptions": {
+            "start": "lance le serveur web de test",
+            "test": "lance les tests cs fixer"
+        }
     },
     "conflict": {
         "symfony/symfony": "*"
