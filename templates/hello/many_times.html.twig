@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% set colors=['green','blue'] %}
+
+{% block body %}
+    {% for i in 1..times  %}
+        <h1 style="color:{{ cycle(colors,i) }}">
+            Hello many times {{name |capitalize }} ! ({{i |format_number({min_integer_digit :2})}})
+        </h1>
+    {% endfor %}
+{% endblock %}
+
+{% block title %}
+    Hello many times!
+{% endblock %}
+
