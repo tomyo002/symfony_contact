@@ -17,7 +17,7 @@ class HelloController extends AbstractController
     }
 
     #[Route('/hello/{name}')]
-    public function world($name): Response
+    public function world(string $name): Response
     {
         return $this->render('hello/world.html.twig', ['name' => $name]);
     }
