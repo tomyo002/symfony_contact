@@ -20,8 +20,26 @@ composer start
 ### Accès au serveur Web
 Naviguez alors à partir de cette adresse : <http://localhost:8000>
 
-## Style de codage
+## les tests
+lancer tout les tests développé si dessous :
+```shell
+composer test
+```
+
+### Style de codage
 
 Le code suit la recommandation [Symfony](https://symfony.com/doc/current/contributing/code/standards.html) :
-- il peut être contrôlé avec `composer test:cs`
-- il peut être reformaté automatiquement avec `composer fix:cs`
+- il peut être contrôlé avec 
+```shell
+composer test:cs
+```
+- il peut être reformaté automatiquement avec 
+```shell 
+composer fix:cs
+```
+
+### les tests codeception
+Lance les tests codeception avec :
+```shell
+composer test:codeception
+```
