@@ -91,12 +91,17 @@
             "php-cs-fixer fix --dry-run"
         ],
         "test" : [
-            "@test:cs"
+            "@test:cs",
+            "@test:codeception"
         ],
         "scripts-descriptions": {
             "start": "lance le serveur web de test",
-            "test": "lance les tests cs fixer"
-        }
+            "test": "lance les tests cs fixer et codeception"
+        },
+        "test:codeception": [
+            "codecept clean",
+            "php vendor/bin/codecept run"
+        ]
     },
     "conflict": {
         "symfony/symfony": "*"
