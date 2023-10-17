@@ -3,10 +3,10 @@
 {% block title %}Hello HelloController!{% endblock %}
 
 {% block body %}
-
+<div>
     <ul>
         <li><a href="{{ path('app_hello_manytimes',{'name':'Joe','times':5}) }}">hello à Joe cinq fois </a></li>
-
+        <li><a href="{{ url('app_hello_manytimes',{'name':'Bob','times':8}) }}">hello à Bob huit fois</a></li>
     </ul>
 </div>
 {% endblock %}
