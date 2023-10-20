@@ -18,7 +18,7 @@ class ContactController extends AbstractController
         return $this->render('contact/index.html.twig', ['contacts' => $contacts]);
     }
 
-    #[Route('/contact/{id}', requirements: ['times' => '\d+'])]
+    #[Route('/contact/{id}', name: 'app_contact_show', requirements: ['times' => '\d+'])]
     public function show(Contact $contact): Response
     {
         return $this->render('contact/show.twig', ['contact' => $contact]);
