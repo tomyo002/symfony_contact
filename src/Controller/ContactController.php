@@ -12,8 +12,8 @@ class ContactController extends AbstractController
     #[Route('/contact', name: 'app_contact')]
     public function index(ContactRepository $contactRepository): Response
     {
-        $contact = $contactRepository->findBy([], ['ascendant', 'lastname', 'firstname']);
+        $contacts = $contactRepository->findBy([], ['lastname'=>'asc', 'firstname'=>'asc']);
 
-        return $this->render('contact/index.html.twig', ['contact' => $contact]);
+        return $this->render('contact/index.html.twig', ['contacts' => $contacts]);
     }
 }
