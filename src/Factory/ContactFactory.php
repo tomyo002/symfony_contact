@@ -47,9 +47,9 @@ final class ContactFactory extends ModelFactory
     protected function getDefaults(): array
     {
         return [
+            'firstname' => self::faker()->firstName(),
+            'lastname' => self::faker()->lastName(),
             'email' => self::faker()->text(100),
-            'firstname' => self::faker()->text(30),
-            'lastname' => self::faker()->text(40),
         ];
     }
 
