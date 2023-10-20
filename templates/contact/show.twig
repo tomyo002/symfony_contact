@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>{{ contact.lastname }} {{ contact.firstname }}</h1>
+    <ul>
+        <li>Prénom : {{ contact.firstname }}</li>
+        <li>Nom : {{ contact.lastname }}</li>
+        <li>Mail : {{ contact.email }}</li>
+    </ul>
+{% endblock %}
+
+{% block title %}
+    {{ contact.lastname }} {{ contact.firstname }}
+
+{% endblock %}
+
