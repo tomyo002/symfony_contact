@@ -4,9 +4,9 @@
 
 {% block body %}
     <h1>liste des contacts</h1>
+    <ul>
     {% for contact in  contacts  %}
-        <ul>
-            <li> {{ contact.lastname}},{{ contact.firstname }}</li>
-        </ul>
+        <li><a href="{{ path('app_contact_show',{'id': contact.id}) }}">{{ contact.lastname }}, {{ contact.firstname }}</a></li>
     {% endfor %}
+    </ul>
 {% endblock %}
