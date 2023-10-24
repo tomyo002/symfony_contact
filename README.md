@@ -9,6 +9,17 @@ configuration de composer
 ``` bash
 composer install
 ```
+configuration de la base de donnée
+> contact :  
+> composé de 4 attributs
+> > - id
+> > > clé primaire, int
+> > - firstname
+> > > varchar(100)
+> > - lastname
+> > > varchar(100)
+> > - email
+> > > varchar(100)
 
 ## Serveur Web local
 
@@ -42,4 +53,10 @@ composer fix:cs
 Lance les tests codeception avec :
 ```shell
 composer test:codeception
+```
+
+## génération de la base de donnée
+détruit l'ancienne et génère une nouvelle :
+```shell
+composer db
 ```
