@@ -62,7 +62,7 @@ final class ContactFactory extends ModelFactory
 
     protected function normalizeName(string $normalize): string
     {
-        return preg_replace(' ', '_', $this->transliterator->transliterate(mb_strtolower($normalize)));
+        return str_replace(' ', '_', $this->transliterator->transliterate(mb_strtolower($normalize)));
     }
 
     /**
