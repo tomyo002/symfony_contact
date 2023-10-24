@@ -97,11 +97,18 @@
         ],
         "scripts-descriptions": {
             "start": "lance le serveur web de test",
-            "test": "lance les tests cs fixer et codeception"
+            "test": "lance les tests cs fixer et codeception",
+            "db": "génération de la base de données"
         },
         "test:codeception": [
             "codecept clean",
             "php vendor/bin/codecept run"
+        ],
+        "db": [
+            "php bin/console doctrine:database:drop --force --if-exists",
+            "php bin/console doctrine:database:create",
+            "php bin/console doctrine:migrations:migrate --no-interaction",
+            "php bin/console doctrine:fixtures:load --no-interaction"
         ]
     },
     "conflict": {
