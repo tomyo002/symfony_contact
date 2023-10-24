@@ -29,6 +29,8 @@ use Zenstruck\Foundry\RepositoryProxy;
  */
 final class ContactFactory extends ModelFactory
 {
+    private \Transliterator $transliterator;
+
     /**
      * @see https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#factories-as-services
      *
@@ -37,6 +39,7 @@ final class ContactFactory extends ModelFactory
     public function __construct()
     {
         parent::__construct();
+        $this->transliterator = \Transliterator::create('Any-Lower; Latin-ASCII');
     }
 
     /**
@@ -46,11 +49,20 @@ final class ContactFactory extends ModelFactory
      */
     protected function getDefaults(): array
     {
+        $firstname = self::faker()->firstName();
+        $lastname = self::faker()->lastName();
+        $email = $this->normalizeName($firstname).'.'.$this->normalizeName($lastname).'@'.self::faker()->domainName();
+
         return [
-            'firstname' => self::faker()->firstName(),
-            'lastname' => self::faker()->lastName(),
-            'email' => self::faker()->text(100),
+            'firstname' => $firstname,
+            'lastname' => $lastname,
+            'email' => $email,
         ];
+    }
+
+    protected function normalizeName(string $normalize): string
+    {
+        return preg_replace(' ', '_', $this->transliterator->transliterate(mb_strtolower($normalize)));
     }
 
     /**
