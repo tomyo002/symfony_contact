@@ -50,7 +50,7 @@ composer fix:cs
 ```
 
 ### les tests codeception
-Lance les tests codeception avec :
+Lance les tests codeception qui génère une nouvelle base avec :
 ```shell
 composer test:codeception
 ```
