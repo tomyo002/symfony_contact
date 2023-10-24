@@ -115,7 +115,7 @@
         ]
     },
     "conflict": {
-        "symfony/symfony": "*",
+        "symfony/symfony": "*"
 
     },
     "extra": {
