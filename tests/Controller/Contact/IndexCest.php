@@ -37,6 +37,8 @@ class IndexCest
                 ['lastname' => 'Ribeiro', 'firstname' => 'Rémy'],
             ]
         );
+        $I->amOnPage('/contact');
+        $I->seeResponseCodeIsSuccessful();
         $aLink_name = $I->grabMultiple('a');
         $I->assertEquals('Masson, Marc', $aLink_name[0], "Expected: 'Masson, Marc'. Actual: ".$aLink_name[0]);
         $I->assertEquals('Ribeiro, Rémy', $aLink_name[1], "Expected: 'Ribeiro, Rémy'. Actual: ".$aLink_name[1]);
