@@ -14,7 +14,7 @@ class IndexCest
         $I->seeResponseCodeIsSuccessful();
         $I->seeInTitle('Liste des contacts');
         $I->see('Liste des contacts', 'h1');
-        $I->seeNumberOfElements('a', 5);
+        $I->seeNumberOfElements('.contacts a', 5);
     }
 
     public function RouteIsConfig(ControllerTester $I): void
@@ -39,10 +39,7 @@ class IndexCest
         );
         $I->amOnPage('/contact');
         $I->seeResponseCodeIsSuccessful();
-        $aLink_name = $I->grabMultiple('a');
-        $I->assertEquals('Masson, Marc', $aLink_name[0], "Expected: 'Masson, Marc'. Actual: ".$aLink_name[0]);
-        $I->assertEquals('Ribeiro, Rémy', $aLink_name[1], "Expected: 'Ribeiro, Rémy'. Actual: ".$aLink_name[1]);
-        $I->assertEquals('Robin, Yves', $aLink_name[2], "Expected: 'Robin, Yves'. Actual: ".$aLink_name[2]);
-        $I->assertEquals('Thibault, Roger', $aLink_name[3], "Expected: 'Thibault, Roger'. Actual: ".$aLink_name[3]);
+        $aLink_name = $I->grabMultiple('.contacts a');
+        $I->assertEquals(['Masson, Marc', 'Ribeiro, Rémy', 'Robin, Yves', 'Thibault, Roger'], $aLink_name);
     }
 }
