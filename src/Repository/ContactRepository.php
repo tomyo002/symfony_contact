@@ -49,15 +49,15 @@ class ContactRepository extends ServiceEntityRepository
     /**
      * @return Contact[]
      */
-    public function search(string $texte = ''): array
+    public function search(string $text = ''): array
     {
+
         $qb = $this->createQueryBuilder('c');
-        $qb->select('c.lastname', 'c.firstname', 'c.email')
-            ->from('App:Contact', 'c')
-            ->where('lower(c.lastname) = :text or lower(c.firstname) = :text')
-            ->setParameter(':text', '%'.$texte.'%')
-            ->orderBy('c.lastname', 'asc')
-            ->AddorderBy('c.firstname', 'asc');
+        $qb->where('LOWER(c.lastname) LIKE LOWER(:text)')
+            ->orWhere('LOWER(c.firstname) LIKE LOWER(:text)')
+            ->setParameter(':text', '%'.$text.'%')
+            ->orderBy('c.lastname', 'ASC')
+            ->addOrderBy('c.firstname', 'ASC');
 
         $query = $qb->getQuery();
 
