@@ -17,7 +17,7 @@ class ContactController extends AbstractController
         $search = $request->query->get('search', '');
         $contacts = $contactRepository->search($search);
 
-        return $this->render('contact/index.html.twig', ['contacts' => $contacts]);
+        return $this->render('contact/index.html.twig', ['contacts' => $contacts, 'search' => $search]);
     }
 
     #[Route('/contact/{id}', name: 'app_contact_show', requirements: ['times' => '\d+'])]
