@@ -44,12 +44,17 @@ Le code suit la recommandation [Symfony](https://symfony.com/doc/current/contrib
 ```shell
 composer test:cs
 ```
-- il peut être reformaté automatiquement avec 
+- il peut être reformaté automatiquement avec :
 ```shell 
 composer fix:cs
 ```
 
 ### les tests codeception
+lance la construction de codeception avec :
+```shell
+composer build:codeception
+```
+
 Lance les tests codeception qui génère une nouvelle base avec :
 ```shell
 composer test:codeception
