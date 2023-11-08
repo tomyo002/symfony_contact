@@ -49,10 +49,12 @@ class IndexCest
                 ['lastname' => 'Thibault', 'firstname' => 'Roger'],
                 ['lastname' => 'Masson', 'firstname' => 'Marc'],
                 ['lastname' => 'Robin', 'firstname' => 'Yves'],
-                ['lastname' => 'Ribeiro', 'firstname' => 'Rémy'],
+                ['lastname' => 'Ribeiro', 'firstname' => 'Robin'],
             ]
         );
-        $I->amOnPage('/contact');
+        $I->amOnPage('/contact?search=Robin');
         $I->seeResponseCodeIsSuccessful();
+        $aLink_name = $I->grabMultiple('.contacts a');
+        $I->assertEquals(['Ribeiro, Robin', 'Robin, Yves'], $aLink_name);
     }
 }
