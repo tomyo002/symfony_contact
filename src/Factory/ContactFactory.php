@@ -52,11 +52,13 @@ final class ContactFactory extends ModelFactory
         $firstname = self::faker()->firstName();
         $lastname = self::faker()->lastName();
         $email = $this->normalizeName($firstname).'.'.$this->normalizeName($lastname).'@'.self::faker()->domainName();
+        $phone = self::faker()->phoneNumber();
 
         return [
             'firstname' => $firstname,
             'lastname' => $lastname,
             'email' => $email,
+            'phone' => $phone,
         ];
     }
 
