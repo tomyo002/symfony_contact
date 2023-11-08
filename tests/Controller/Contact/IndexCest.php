@@ -42,4 +42,17 @@ class IndexCest
         $aLink_name = $I->grabMultiple('.contacts a');
         $I->assertEquals(['Masson, Marc', 'Ribeiro, Rémy', 'Robin, Yves', 'Thibault, Roger'], $aLink_name);
     }
+    public function TestSearch(ControllerTester $I): void
+    {
+        ContactFactory::createSequence(
+            [
+                ['lastname' => 'Thibault', 'firstname' => 'Roger'],
+                ['lastname' => 'Masson', 'firstname' => 'Marc'],
+                ['lastname' => 'Robin', 'firstname' => 'Yves'],
+                ['lastname' => 'Ribeiro', 'firstname' => 'Rémy'],
+            ]
+        );
+        $I->amOnPage('/contact');
+        $I->seeResponseCodeIsSuccessful();
+    }
 }
