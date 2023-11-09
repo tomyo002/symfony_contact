@@ -6,6 +6,10 @@
         <li>Prénom : {{ contact.firstname }}</li>
         <li>Nom : {{ contact.lastname }}</li>
         <li>Mail : {{ contact.email }}</li>
+        <li>Phone : {{ contact.phone }}</li>
+        {% if contact.category is not null %}
+            <li>Catégorie : {{ contact.category.name }}</li>
+        {% endif %}
     </ul>
 {% endblock %}
 
