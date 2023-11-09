@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catégories{% endblock %}
+
+{% block body %}
+    <ul class="contacts">
+    {% for category in categories  %}
+        <li>{{ category.name }}</li>
+    {% endfor %}
+    </ul>
+{% endblock %}
