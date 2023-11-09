@@ -58,6 +58,7 @@ final class ContactFactory extends ModelFactory
             'firstname' => $firstname,
             'lastname' => $lastname,
             'email' => $email,
+            'category' => null,
             'phone' => $phone,
         ];
     }

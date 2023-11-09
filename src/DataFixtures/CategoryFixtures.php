@@ -10,6 +10,11 @@ class CategoryFixtures extends Fixture
 {
     public function load(ObjectManager $manager): void
     {
-        CategoryFactory::createSequence(file_get_contents(json_decode('data/Category')));
+        CategoryFactory::createSequence(
+            json_decode(
+                file_get_contents(__DIR__.'/data/Category.json'),
+                true
+            )
+        );
     }
 }
