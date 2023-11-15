@@ -19,11 +19,11 @@ class Category
     private ?string $name = null;
 
     #[ORM\OneToMany(mappedBy: 'category', targetEntity: Contact::class)]
-    private Collection $contact;
+    private Collection $contacts;
 
     public function __construct()
     {
-        $this->contact = new ArrayCollection();
+        $this->contacts = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -46,15 +46,15 @@ class Category
     /**
      * @return Collection<int, Contact>
      */
-    public function getContact(): Collection
+    public function getContacts(): Collection
     {
-        return $this->contact;
+        return $this->contacts;
     }
 
     public function addContact(Contact $contact): static
     {
-        if (!$this->contact->contains($contact)) {
-            $this->contact->add($contact);
+        if (!$this->contacts->contains($contact)) {
+            $this->contacts->add($contact);
             $contact->setCategory($this);
         }
 
@@ -63,7 +63,7 @@ class Category
 
     public function removeContact(Contact $contact): static
     {
-        if ($this->contact->removeElement($contact)) {
+        if ($this->contacts->removeElement($contact)) {
             // set the owning side to null (unless already changed)
             if ($contact->getCategory() === $this) {
                 $contact->setCategory(null);
