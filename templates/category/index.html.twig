@@ -5,7 +5,14 @@
 {% block body %}
     <ul class="contacts">
     {% for category in categories  %}
-        <li><a href="{{ path('app_category_show',{'id': category.id}) }}">{{ category.name }}</a></li>
+        <li>
+            <a href="{{ path('app_category_show',{'id': category['category'].id}) }}">
+                {{ category['category'].name }}
+            </a>
+            <span class="badge bg-secondary">
+                {{ category['count'] }}
+            </span>
+        </li>
     {% endfor %}
     </ul>
 {% endblock %}

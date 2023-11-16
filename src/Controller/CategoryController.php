@@ -13,13 +13,7 @@ class CategoryController extends AbstractController
     #[Route('/category', name: 'app_category')]
     public function index(CategoryRepository $categoryRepository): Response
     {
-        $qb = $categoryRepository->createQueryBuilder('ca')
-            ->addSelect('COUNT(contacts) as count')
-            ->leftJoin('ca.contacts', 'c')
-            ->groupBy('ca')
-            ->orderBy('ca.name', 'ASC');
-        $query = $qb->getQuery();
-        $categories = $query->execute();
+        $categories = $categoryRepository->findAllAlphabeticallWithContactCount();
         return $this->render('category/index.html.twig', [
             'categories' => $categories,
         ]);
