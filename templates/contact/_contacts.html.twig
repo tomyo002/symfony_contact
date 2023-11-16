@@ -2,7 +2,19 @@
 <h1>liste des contacts</h1>
 <ul class="contacts">
     {% for contact in  contacts  %}
-        <li><a href="{{ path('app_contact_show',{'id': contact.id}) }}"><span class="lastname">{{ contact.lastname }}</span>, <span class="firstname">{{ contact.firstname }}</span></a></li>
+        <li>
+                <a href="{{ path('app_contact_show',{'id': contact.id}) }}">
+                        <span class="lastname">{{ contact.lastname }}</span>,
+                        <span class="firstname">{{ contact.firstname }}</span>
+                </a>
+                {% if contact.category is not null and show_category??true %}
+                <a href="{{ path('app_category_show',{'id': contact.category.id}) }}">
+                        <span class="badge bg-secondary">
+                                {{ contact.category.name }}
+                        </span>
+                </a>
+                {% endif %}
+        </li>
     {% endfor %}
 </ul>
 

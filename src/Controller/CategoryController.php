@@ -33,6 +33,7 @@ class CategoryController extends AbstractController
 
         return $this->render('contact/index.html.twig', [
             'contacts' => $contacts,
+            'show_category' => false,
         ]);
     }
 }
