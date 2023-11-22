@@ -20,12 +20,26 @@ class ContactController extends AbstractController
 
         return $this->render('contact/index.html.twig', ['contacts' => $contacts, 'search' => $search]);
     }
-
+    #[Route('/contact/create', name: 'app_contact_create')]
+    public function create(): Response
+    {
+        return $this->render('contact/create.html.twig');
+    }
     #[Route('/contact/{id}', name: 'app_contact_show', requirements: ['times' => '\d+'])]
     public function show(
         #[MapEntity(expr: 'repository.findWithCategory(id)')]
         Contact $contact
     ): Response {
         return $this->render('contact/show.html.twig', ['contact' => $contact]);
+    }
+    #[Route('/contact/{id}/update', name: 'app_contact_update', requirements: ['times' => '\d+'])]
+    public function update(Contact $contact): Response
+    {
+        return $this->render('contact/update.html.twig', ['contact' => $contact]);
+    }
+    #[Route('/contact/{id}/delete', name: 'app_contact_delete', requirements: ['times' => '\d+'])]
+    public function delete(Contact $contact): Response
+    {
+        return $this->render('contact/delete.html.twig', ['contact' => $contact]);
     }
 }
