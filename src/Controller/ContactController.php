@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Contact;
+use App\Form\ContactType;
 use App\Repository\ContactRepository;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -20,11 +21,15 @@ class ContactController extends AbstractController
 
         return $this->render('contact/index.html.twig', ['contacts' => $contacts, 'search' => $search]);
     }
+
     #[Route('/contact/create', name: 'app_contact_create')]
     public function create(): Response
     {
-        return $this->render('contact/create.html.twig');
+        $form = $this->createForm(ContactType::class);
+
+        return $this->render('contact/create.html.twig', ['form' => $form]);
     }
+
     #[Route('/contact/{id}', name: 'app_contact_show', requirements: ['times' => '\d+'])]
     public function show(
         #[MapEntity(expr: 'repository.findWithCategory(id)')]
@@ -32,14 +37,18 @@ class ContactController extends AbstractController
     ): Response {
         return $this->render('contact/show.html.twig', ['contact' => $contact]);
     }
+
     #[Route('/contact/{id}/update', name: 'app_contact_update', requirements: ['times' => '\d+'])]
     public function update(Contact $contact): Response
     {
-        return $this->render('contact/update.html.twig', ['contact' => $contact]);
+        $form = $this->createForm(ContactType::class, $contact);
+        return $this->render('contact/update.html.twig', ['contact' => $contact, 'form' => $form]);
     }
+
     #[Route('/contact/{id}/delete', name: 'app_contact_delete', requirements: ['times' => '\d+'])]
     public function delete(Contact $contact): Response
     {
-        return $this->render('contact/delete.html.twig', ['contact' => $contact]);
+        $form = $this->createForm(ContactType::class, $contact);
+        return $this->render('contact/delete.html.twig', ['contact' => $contact, 'form' => $form]);
     }
 }
