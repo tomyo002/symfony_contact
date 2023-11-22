@@ -2,6 +2,7 @@
 
 namespace App\Tests\Controller\Contact;
 
+use App\Factory\CategoryFactory;
 use App\Factory\ContactFactory;
 use App\Tests\Support\ControllerTester;
 
@@ -14,7 +15,7 @@ class IndexCest
         $I->seeResponseCodeIsSuccessful();
         $I->seeInTitle('Liste des contacts');
         $I->see('Liste des contacts', 'h1');
-        $I->seeNumberOfElements('.contacts a', 5);
+        $I->seeNumberOfElements('.contacts a.contact', 5);
     }
 
     public function RouteIsConfig(ControllerTester $I): void
@@ -39,9 +40,10 @@ class IndexCest
         );
         $I->amOnPage('/contact');
         $I->seeResponseCodeIsSuccessful();
-        $aLink_name = $I->grabMultiple('.contacts a');
+        $aLink_name = $I->grabMultiple('.contacts a.contact');
         $I->assertEquals(['Masson, Marc', 'Ribeiro, Rémy', 'Robin, Yves', 'Thibault, Roger'], $aLink_name);
     }
+
     public function TestSearch(ControllerTester $I): void
     {
         ContactFactory::createSequence(
@@ -54,7 +56,7 @@ class IndexCest
         );
         $I->amOnPage('/contact?search=Robin');
         $I->seeResponseCodeIsSuccessful();
-        $aLink_name = $I->grabMultiple('.contacts a');
+        $aLink_name = $I->grabMultiple('.contacts a.contact');
         $I->assertEquals(['Ribeiro, Robin', 'Robin, Yves'], $aLink_name);
     }
 }
