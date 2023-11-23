@@ -39,9 +39,13 @@ class ContactController extends AbstractController
     }
 
     #[Route('/contact/{id}/update', name: 'app_contact_update', requirements: ['times' => '\d+'])]
-    public function update(Contact $contact): Response
+    public function update(Contact $contact, Request $request): Response
     {
         $form = $this->createForm(ContactType::class, $contact);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $contact = $form->getData();
+        }
         return $this->render('contact/update.html.twig', ['contact' => $contact, 'form' => $form]);
     }
 
@@ -49,6 +53,7 @@ class ContactController extends AbstractController
     public function delete(Contact $contact): Response
     {
         $form = $this->createForm(ContactType::class, $contact);
+
         return $this->render('contact/delete.html.twig', ['contact' => $contact, 'form' => $form]);
     }
 }
