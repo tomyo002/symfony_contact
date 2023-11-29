@@ -24,7 +24,6 @@ class ContactType extends AbstractType
             ->add('phone', TelType::class, ['empty_data' => ''])
             ->add('category', EntityType::class, [
                 'required' => false,
-                'placeholder' => 'category?',
                 'class' => Category::class,
                 'choice_label' => 'name',
                 'query_builder' => function (EntityRepository $entityRepository) {

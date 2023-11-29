@@ -2,7 +2,14 @@
 
 {% block body %}
     <h1>Création d'un nouveau contact</h1>
-
+    {{ form_start(form) }}
+        {{ form_row(form.firstname,{'label':'New firstname'}) }}
+        {{ form_row(form.lastname,{'label':'New lastname'}) }}
+        {{ form_row(form.email,{'label':'New email'}) }}
+        {{ form_row(form.phone,{'label':'New phone'}) }}
+        {{ form_row(form.category,{'label':'New Category','placeholder':'Catégorie'}) }}
+            <button type="submit" class="container-lg btn btn-primary">Ajouter</button>
+    {{ form_end(form) }}
 {% endblock %}
 
 {% block title %}
