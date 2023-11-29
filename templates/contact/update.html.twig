@@ -2,7 +2,7 @@
 {% form_theme form 'bootstrap_5_layout.html.twig' %}
 {% block body %}
     <h1>Édition de {{ contact.lastname }}, {{ contact.firstname }}</h1>
-    {{ form_start(form, {'method': 'GET'}) }}
+    {{ form_start(form) }}
         {{ form_widget(form) }}
         <button type="submit" class="container-lg btn btn-primary">modifier</button>
     {{ form_end(form) }}
