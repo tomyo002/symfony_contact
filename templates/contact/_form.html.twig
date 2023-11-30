@@ -1,0 +1,8 @@
+{{ form_start(form) }}
+        {{ form_row(form.firstname,{'label':'New firstname'}) }}
+        {{ form_row(form.lastname,{'label':'New lastname'}) }}
+        {{ form_row(form.email,{'label':'New email'}) }}
+        {{ form_row(form.phone,{'label':'New phone'}) }}
+        {{ form_row(form.category,{'label':'New Category','placeholder':'Catégorie'}) }}
+<button type="submit" class="container-lg btn btn-primary">{{ submit_label }}</button>
+{{ form_end(form) }}
