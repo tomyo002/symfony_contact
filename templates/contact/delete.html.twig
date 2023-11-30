@@ -2,7 +2,12 @@
 
 {% block body %}
     <h1>Suppression de {{ contact.lastname }}, {{ contact.firstname }}</h1>
-    {{ form(form) }}
+    {{ form_start(form) }}
+        <div class="d-flex">
+        {{ form_row(form.delete, { 'label': 'supprimer','attr': {'class': 'btn btn-primary '} }) }}
+        {{ form_row(form.cancel, { 'label':'annuler','attr': {'class': 'btn btn-secondary '} }) }}
+        </div>
+    {{ form_end(form) }}
 {% endblock %}
 
 {% block title %}

@@ -8,6 +8,7 @@ use App\Repository\ContactRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
@@ -32,8 +33,10 @@ class ContactController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->persist($contact);
             $entityManager->flush();
+
             return $this->redirectToRoute('app_contact');
         }
+
         return $this->render('contact/create.html.twig', ['form' => $form]);
     }
 
@@ -63,7 +66,12 @@ class ContactController extends AbstractController
     public function delete(Contact $contact): Response
     {
         $form = $this->createFormBuilder($contact)
-                        ->add('');
+                        ->add('delete', SubmitType::class)
+                        ->add('cancel', SubmitType::class)
+                        ->getForm();
+        if ($form->isSubmitted() && $form->isValid()) {
+
+        }
 
         return $this->render('contact/delete.html.twig', ['contact' => $contact, 'form' => $form]);
     }
