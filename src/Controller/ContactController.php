@@ -24,11 +24,16 @@ class ContactController extends AbstractController
     }
 
     #[Route('/contact/create', name: 'app_contact_create')]
-    public function create(): Response
+    public function create(Request $request, EntityManagerInterface $entityManager): Response
     {
         $contact = new Contact();
-        $form = $this->createForm(ContactType::class);
-
+        $form = $this->createForm(ContactType::class, $contact);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->persist($contact);
+            $entityManager->flush();
+            return $this->redirectToRoute('app_contact');
+        }
         return $this->render('contact/create.html.twig', ['form' => $form]);
     }
 
@@ -57,7 +62,8 @@ class ContactController extends AbstractController
     #[Route('/contact/{id}/delete', name: 'app_contact_delete', requirements: ['times' => '\d+'])]
     public function delete(Contact $contact): Response
     {
-        $form = $this->createForm(ContactType::class, $contact);
+        $form = $this->createFormBuilder($contact)
+                        ->add('');
 
         return $this->render('contact/delete.html.twig', ['contact' => $contact, 'form' => $form]);
     }
