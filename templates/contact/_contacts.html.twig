@@ -2,16 +2,24 @@
 <ul class="contacts">
     {% for contact in  contacts  %}
         <li>
+                <a href="{{ path('app_contact_update',{'id': contact.id}) }}"
+                        ><span class="material-symbols-outlined text-warning"
+                        >edit</span
+                        ></a>
+                <a href="{{ path('app_contact_delete',{'id':contact.id}) }}"
+                        ><span class="material-symbols-outlined text-danger"
+                        >delete</span
+                        ></a>
                 <a class="contact" href="{{ path('app_contact_show',{'id': contact.id}) }}"
                 ><span class="lastname">{{ contact.lastname }}</span
                         >, <span class="firstname">{{ contact.firstname }}</span
                         ></a>
                 {% if contact.category is not null and show_category??true %}
-                <a href="{{ path('app_category_show',{'id': contact.category.id}) }}">
-                        <span class="badge bg-secondary">
-                                {{ contact.category.name }}
-                        </span>
-                </a>
+                        <a href="{{ path('app_category_show',{'id': contact.category.id}) }}">
+                                <span class="badge bg-secondary">
+                                        {{ contact.category.name }}
+                                </span>
+                        </a>
                 {% endif %}
         </li>
     {% endfor %}
