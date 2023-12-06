@@ -53,7 +53,7 @@ class ContactRepository extends ServiceEntityRepository
     public function search(string $text = ''): array
     {
         $qb = $this->createQueryBuilder('c');
-        $qb->innerJoin('c.category', 'category')
+        $qb->leftJoin('c.category', 'category')
             ->addSelect('category')
             ->where('LOWER(c.lastname) LIKE LOWER(:text)')
             ->orWhere('LOWER(c.firstname) LIKE LOWER(:text)')
