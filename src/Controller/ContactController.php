@@ -63,14 +63,21 @@ class ContactController extends AbstractController
     }
 
     #[Route('/contact/{id}/delete', name: 'app_contact_delete', requirements: ['times' => '\d+'])]
-    public function delete(Contact $contact): Response
+    public function delete(Contact $contact, Request $request, EntityManagerInterface $entityManager): Response
     {
         $form = $this->createFormBuilder($contact)
                         ->add('delete', SubmitType::class)
                         ->add('cancel', SubmitType::class)
                         ->getForm();
-        if ($form->isSubmitted() && $form->isValid()) {
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->getClickedButton() === $form->get('delete')) {
+            $entityManager->remove($contact);
+            $entityManager->flush();
 
+            return $this->redirectToRoute('app_contact');
+        }
+        if ($form->isSubmitted() && $form->getClickedButton() === $form->get('cancel')) {
+            return $this->redirectToRoute('app_contact_show', ['id' => $contact->getId()]);
         }
 
         return $this->render('contact/delete.html.twig', ['contact' => $contact, 'form' => $form]);
