@@ -48,6 +48,7 @@ final class UserFactory extends ModelFactory
         return [
             'email' => $email,
             'password' => $pass,
+            'roles' => [],
             'firstname' => $firstName,
             'lastname' => $lastName,
         ];
