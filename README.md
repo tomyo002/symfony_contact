@@ -10,16 +10,9 @@ configuration de composer
 composer install
 ```
 configuration de la base de donnée
-> contact :  
-> composé de 4 attributs
-> > - id
-> > > clé primaire, int
-> > - firstname
-> > > varchar(100)
-> > - lastname
-> > > varchar(100)
-> > - email
-> > > varchar(100)
+> contact 
+> categorie
+> user
 
 ## Serveur Web local
 
