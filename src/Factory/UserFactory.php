@@ -45,6 +45,12 @@ final class UserFactory extends ModelFactory
         $firstName = self::faker()->firstName();
         $email = self::faker()->unique()->numerify().'@'.self::faker()->domainName();
         $pass = 'test';
+        return [
+            'email' => $email,
+            'password' => $pass,
+            'firstname' => $firstName,
+            'lastname' => $lastName,
+        ];
     }
 
     protected function initialize(): self
