@@ -24,14 +24,18 @@
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="nav-item">
                     <a class="nav-link" href="/category">Categories</a>
-                    <a class="nav-link" href="/contact/create">Ajouter contact</a>
+                    {% if app.user %}
+                        <a class="nav-link" href="/contact/create">Ajouter contact</a>
+                    {% endif %}
                 </ul>
                 <form class="d-flex" action="{{ path('app_login') }}">
                     <button class="btn btn-outline-primary m-2 btn-sm" type="submit">connecter</button>
                 </form>
-                <form class="d-flex" action="{{ path('app_logout') }}">
-                    <button class="btn btn-outline-secondary m-2 btn-sm" type="submit">déconnecter</button>
-                </form>
+                {% if app.user %}
+                    <form class="d-flex" action="{{ path('app_logout') }}">
+                        <button class="btn btn-outline-secondary m-2 btn-sm" type="submit">{{app.user.firstname}} {{app.user.lastname}}</button>
+                    </form>
+                {% endif %}
                 <form class="d-flex" role="search" action="{{ path('app_contact') }}">
                     <input class="form-control me-2" type="search" name="search" placeholder="Recherche" aria-label="Search" value="{{ search|default('') }}">
                     <button class="btn btn-outline-success" type="submit">Recherche</button>
