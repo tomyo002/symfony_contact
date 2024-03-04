@@ -1,21 +1,33 @@
-version: '3'
+version: '3.4'
 
 services:
-###> doctrine/doctrine-bundle ###
-  database:
-    image: postgres:${POSTGRES_VERSION:-15}-alpine
+  db:
+    image: mariadb:10.2.25
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-app}
-      # You should definitely change the password in production
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-!ChangeMe!}
-      POSTGRES_USER: ${POSTGRES_USER:-app}
+      MYSQL_USER: dare0005
+      MYSQL_PASSWORD: test
+      MYSQL_ROOT_PASSWORD: secretR00tPassw0rd
+      MYSQL_DATABASE: dare0005_docker
+  php:
+    build:
+      context: ./
+      target: contacts_php
+    depends_on:
+      - db
     volumes:
-      - database_data:/var/lib/postgresql/data:rw
-      # You may use a bind-mounted host directory instead, so that it is harder to accidentally remove the volume and lose all your data!
-      # - ./docker/db/data:/var/lib/postgresql/data:rw
-###< doctrine/doctrine-bundle ###
-
-volumes:
-###> doctrine/doctrine-bundle ###
-  database_data:
-###< doctrine/doctrine-bundle ###
+      - /working/dare0005/s4-docker/symfony-contacts:/srv/contacts
+      - /working/dare0005/s4-docker/symfony-contacts/docker/php/conf.d/dev.ini:/root/.composer/vendor/bin/conf.d
+  web:
+    build:
+      context: ./
+      target: contacts_nginx
+    depends_on:
+      - php
+    volumes:
+      - ./public:/srv/contacts/public/:ro
+    ports: 
+      - 8080:80
+  phpmyadmin:
+    image: phpmyadmin
+    ports:
+      - 8085:80
